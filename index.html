@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EventSchool | Event Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-art">
+      <div class="brand brand-light"><span class="brand-mark">E</span><span>EventSchool</span></div>
+      <div class="auth-message">
+        <span class="eyebrow">MAKE EVERY MOMENT COUNT</span>
+        <h1>Great events.<br><em>Unforgettable</em><br>experiences.</h1>
+        <p>Your campus events, beautifully organized in one place.</p>
+        <div class="auth-orbit"><span>✦</span><span>✳</span><span>✦</span></div>
+      </div>
+      <div class="auth-foot">PLAN · CONNECT · CELEBRATE</div>
+    </div>
+    <div class="auth-panel">
+      <form id="loginForm" class="auth-card">
+        <span class="eyebrow orange">WELCOME BACK</span>
+        <h2>Sign in to EventSchool</h2>
+        <p class="muted">Manage your campus events with ease.</p>
+        <label>Email address</label><input id="loginEmail" type="email" placeholder="admin@school.edu" required>
+        <label>Password</label><input id="loginPassword" type="password" placeholder="Enter password" required>
+        <button class="btn primary full" type="submit">Sign in <span>→</span></button>
+        <p class="auth-switch">New to EventSchool? <a href="#" id="showRegister">Create an account</a></p>
+        <p class="demo-note">Demo access: admin@school.edu / admin123</p>
+      </form>
+      <form id="registerForm" class="auth-card hidden">
+        <span class="eyebrow orange">GET STARTED</span><h2>Create your account</h2>
+        <p class="muted">Join your campus event team.</p>
+        <label>Full name</label><input id="regName" required placeholder="Your name">
+        <label>Email address</label><input id="regEmail" type="email" required placeholder="you@school.edu">
+        <label>Password</label><input id="regPassword" type="password" minlength="6" required placeholder="At least 6 characters">
+        <label>Role</label><select id="regRole"><option>Coordinator</option><option>Volunteer</option></select>
+        <button class="btn primary full" type="submit">Create account <span>→</span></button>
+        <p class="auth-switch">Already registered? <a href="#" id="showLogin">Sign in</a></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">E</span><span>EventSchool</span></div>
+      <div class="side-label">WORKSPACE</div>
+      <nav id="sideNav">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-page="events"><span>▣</span> Events</button>
+        <button class="nav-link" data-page="registrations"><span>♧</span> Registrations</button>
+        <button class="nav-link" data-page="schedule"><span>◷</span> Schedule</button>
+        <button class="nav-link" data-page="resources"><span>▤</span> Resources</button>
+        <button class="nav-link" data-page="volunteers"><span>♙</span> Volunteers</button>
+        <button class="nav-link" data-page="budget"><span>₹</span> Budget</button>
+        <button class="nav-link" data-page="gallery"><span>▧</span> Photo gallery</button>
+        <button class="nav-link" data-page="reports"><span>▥</span> Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><b>Need a hand?</b><p>Keep your campus events running smoothly.</p></div>
+        <button class="nav-link" id="logoutBtn"><span>↪</span> Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="top-left"><button id="menuToggle" class="icon-btn mobile-only">☰</button><div><div class="breadcrumb">Workspace <span>/</span> <b id="crumb">Dashboard</b></div><div class="top-date" id="todayLabel"></div></div></div>
+        <div class="top-actions"><button class="icon-btn" id="themeToggle" title="Toggle dark mode">☾</button><div class="user-chip"><div class="avatar" id="userAvatar">A</div><div><b id="userName">Admin</b><small id="userRole">Administrator</small></div></div></div>
+      </header>
+      <section class="content" id="content"></section>
+      <footer>© 2026 EventSchool <span>Made for better campus experiences ✦</span></footer>
+    </main>
+  </div>
+  <div id="modalRoot"></div>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
